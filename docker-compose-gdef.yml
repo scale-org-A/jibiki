@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: mangeot/postgres4jibiki
+    environment:
+      - POSTGRES_USER=postgres
+      - DATABASE_NAME=gdef
+      - DATABASE_USER=gdef
+      - DATABASE_PASSWORD=jynce3-jeBmug-zaxfuh
+    volumes:
+      - ./postgresqldata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 1s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  jibiki:
+    image: mangeot/jibiki
+    environment:
+      - SITE_NAME=GDEF
+      - ADMIN_PASSWORD=dbpap5
+      - VALIDATOR_PASSWORD=butterfly
+      - SPECIALIST_PASSWORD=farfalla
+      - DATABASE_HOST=postgres
+      - DATABASE_NAME=gdef
+      - DATABASE_USER=gdef
+      - DATABASE_PASSWORD=jynce3-jeBmug-zaxfuh
+    volumes:
+      - ./GDEF_est-fra:/persistent/GDEF_est-fra
+    restart: unless-stopped
+    ports:
+      - 8999:8999
+    depends_on:
+      postgres:
+        condition: service_healthy
